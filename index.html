@@ -455,11 +455,19 @@
 
     /* Hero Section */
     .hero {
-      padding: 64px 0 60px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
+      padding: 56px 0 60px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 720px;
     }
 
     .hero-eyebrow {
@@ -504,13 +512,14 @@
     .hero p {
       color: var(--text-secondary);
       font-size: 1.12rem;
-      max-width: 540px;
-      margin-bottom: 32px;
+      max-width: 620px;
+      margin: 0 auto 28px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
       align-items: center;
     }
@@ -563,23 +572,25 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      width: 100%;
+      max-width: 340px;
+      margin: 4px auto 26px;
     }
 
     .studio-crest-glow {
       position: absolute;
-      width: 92%;
-      height: 92%;
-      border-radius: 36px;
+      width: 102%;
+      height: 102%;
+      border-radius: 34px;
       background: conic-gradient(
         from 180deg at 50% 50%,
-        rgba(56, 189, 248, 0.35),
-        rgba(244, 63, 94, 0.25),
-        rgba(251, 191, 36, 0.25),
-        rgba(52, 211, 153, 0.25),
-        rgba(168, 85, 247, 0.35),
-        rgba(56, 189, 248, 0.35)
+        rgba(251, 191, 36, 0.36),
+        rgba(245, 158, 11, 0.28),
+        rgba(56, 189, 248, 0.22),
+        rgba(253, 230, 138, 0.34),
+        rgba(251, 191, 36, 0.36)
       );
-      filter: blur(36px);
+      filter: blur(34px);
       z-index: 0;
     }
 
@@ -587,21 +598,25 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
-      padding: 32px 28px 26px;
-      border-radius: 30px;
-      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 72%, #e2e8f0 100%);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      max-width: 340px;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 28px;
+      background: #e8cfa0;
+      border: 2px solid rgba(251, 191, 36, 0.58);
       box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(56, 189, 248, 0.22),
-        inset 0 2px 12px rgba(255, 255, 255, 0.9);
+        0 26px 56px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(251, 191, 36, 0.24),
+        inset 0 1px 10px rgba(255, 248, 225, 0.45);
       text-align: center;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .studio-crest-card:hover {
       transform: translateY(-4px);
+      box-shadow:
+        0 30px 64px rgba(0, 0, 0, 0.62),
+        0 0 28px rgba(251, 191, 36, 0.25);
     }
 
     .studio-crest-card img {
@@ -1850,7 +1865,16 @@
       }
 
       .studio-crest-card {
-        max-width: 360px;
+        max-width: 300px;
+      }
+
+      .honor-badges-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .founding-launch-banner {
+        flex-direction: column;
+        align-items: flex-start;
       }
 
       .summit-showcase {
@@ -1902,13 +1926,189 @@
     }
 
     /* 3D Ranger Passport Roster & Spoiler-Free Tier Emblems Showcase */
+    .summit-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
     .rangers-and-emblems-showcase {
-      margin-top: 38px;
-      padding-top: 34px;
+      margin-top: 32px;
+      padding-top: 28px;
       border-top: 1px solid rgba(253, 230, 138, 0.16);
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
+    }
+
+    /* Honor Badges & 90-Day Founding Ranger Launch Showcase */
+    .honor-badges-showcase {
+      margin-top: 48px;
+      padding: 32px 28px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(16, 42, 34, 0.88), rgba(10, 22, 32, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .honor-badges-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 28px;
+    }
+
+    .honor-badges-header .section-tag {
+      margin-bottom: 10px;
+    }
+
+    .honor-badges-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .honor-badges-header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .honor-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .honor-badge-card {
+      background: rgba(8, 22, 17, 0.86);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .honor-badge-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .honor-badge-card.featured {
+      border-color: rgba(251, 191, 36, 0.52);
+      background: linear-gradient(160deg, rgba(36, 30, 14, 0.72), rgba(8, 22, 17, 0.92));
+    }
+
+    .honor-badge-art {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+    }
+
+    .honor-badge-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: var(--gold-summit);
+      margin-bottom: 10px;
+    }
+
+    .honor-badge-card h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .honor-badge-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .honor-badge-reward {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .honor-badge-reward img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .founding-launch-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+    }
+
+    .founding-launch-copy {
+      max-width: 640px;
+    }
+
+    .founding-launch-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-summit);
+      margin-bottom: 6px;
+    }
+
+    .founding-launch-copy h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .founding-launch-copy p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .founding-launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .showcase-panel {
@@ -2449,7 +2649,7 @@
   <div class="container">
     <!-- Studio Hero Section -->
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="eyebrow-dot"></span>
           Independent Mobile Game Studio
@@ -2458,6 +2658,20 @@
           Soaring Minds,<br />
           <span class="gradient-span">Timeless Play.</span>
         </h1>
+
+        <div class="studio-crest-stage">
+          <div class="studio-crest-glow" aria-hidden="true"></div>
+          <div class="studio-crest-card">
+            <img
+              src="assets/paper-wing-games-gold.png?v=20261114b"
+              alt="Paper Wing Games — Soaring Minds, Timeless Play"
+              fetchpriority="high"
+              width="1024"
+              height="1024"
+            />
+          </div>
+        </div>
+
         <p>
           <strong>Paper Wing Games LLC</strong> crafts visually rich, deeply satisfying brain, word, and tactical logic puzzle games—designed to reward sharp intuition, calm focus, and 100% pure deduction.
         </p>
@@ -2472,19 +2686,6 @@
           <a href="#screenshots" class="btn-secondary">
             View Gameplay Gallery
           </a>
-        </div>
-      </div>
-
-      <div class="studio-crest-stage">
-        <div class="studio-crest-glow" aria-hidden="true"></div>
-        <div class="studio-crest-card">
-          <img
-            src="assets/paper-wing-logo.png"
-            alt="Paper Wing Games — Soaring Minds, Timeless Play"
-            fetchpriority="high"
-            width="760"
-            height="655"
-          />
         </div>
       </div>
     </section>
@@ -2574,104 +2775,106 @@
             </div>
           </div>
 
-          <!-- Updated 3D Ranger Captain Barnaby Stage -->
-          <div class="barnaby-hero-stage">
-            <div class="barnaby-pose-tabs" role="tablist" aria-label="Ranger Captain Barnaby 3D Poses">
-              <button
-                type="button"
-                class="barnaby-pose-btn active"
-                data-pose="celebrate"
-                data-src="assets/barnaby-celebrate.png"
-                data-caption="Celebrating a Flawless Trail Ascent • Bear-Paw Pennant &amp; Summit Shield"
-              >
-                👑 Victory Pose
-              </button>
-              <button
-                type="button"
-                class="barnaby-pose-btn"
-                data-pose="blunder"
-                data-src="assets/barnaby-blunder.png"
-                data-caption="Trail Blunder Reaction • Protected by Your Expedition Shield"
-              >
-                🐾 Blunder Pose
-              </button>
+          <div class="summit-right-stack">
+            <div class="showcase-panel">
+              <h3>Meet the 10 Woodland Rangers</h3>
+              <p>Select any Ranger on your official Wilderness Ranger Permit, earn 8 Honor Badges (including the First Ascent Founder badge), and invite friends with your Trail Buddy Pass.</p>
+              <div class="rangers-roster-grid">
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_0_barnaby.webp" alt="Barnaby the Ranger Bear 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Barnaby</strong>
+                  <span>Ranger Bear</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_1_pip.webp" alt="Pip the Trail Chipmunk 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Pip</strong>
+                  <span>Trail Chipmunk</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_2_gideon.webp" alt="Gideon the Mountain Goat 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Gideon</strong>
+                  <span>Mountain Goat</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_3_rowan.webp" alt="Rowan the Red Fox 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Rowan</strong>
+                  <span>Red Fox</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_4_milo.webp" alt="Milo the Alpine Marmot 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Milo</strong>
+                  <span>Alpine Marmot</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_5_sora.webp" alt="Sora the Peregrine Falcon 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Sora</strong>
+                  <span>Peregrine Falcon</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_6_jasper.webp" alt="Jasper the Timber Wolf 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Jasper</strong>
+                  <span>Timber Wolf</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_7_bramble.webp" alt="Bramble the Pine Porcupine 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Bramble</strong>
+                  <span>Pine Porcupine</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_8_luna.webp" alt="Luna the Snowy Owl 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Luna</strong>
+                  <span>Snowy Owl</span>
+                </div>
+                <div class="ranger-avatar-card">
+                  <div class="ranger-avatar-circle"><img src="assets/ranger_9_otto.webp" alt="Otto the River Otter 3D Portrait" loading="lazy" width="120" height="120" /></div>
+                  <strong>Otto</strong>
+                  <span>River Otter</span>
+                </div>
+              </div>
             </div>
-            <div class="barnaby-sprite-wrap">
-              <img
-                id="barnabyHeroImg"
-                src="assets/barnaby-celebrate.png"
-                alt="3D render of Ranger Captain Barnaby wearing his golden crown, pine-crest sweater, red-laced hiking boots, bear-paw flag, and golden mountain shield"
-                class="barnaby-sprite"
-                width="352"
-                height="550"
-              />
-            </div>
-            <div class="barnaby-caption">
-              <strong>Ranger Captain Barnaby</strong>
-              <span id="barnabyHeroCaption">Celebrating a Flawless Trail Ascent • Bear-Paw Pennant &amp; Summit Shield</span>
+
+            <!-- Updated 3D Ranger Captain Barnaby Stage -->
+            <div class="barnaby-hero-stage">
+              <div class="barnaby-pose-tabs" role="tablist" aria-label="Ranger Captain Barnaby 3D Poses">
+                <button
+                  type="button"
+                  class="barnaby-pose-btn active"
+                  data-pose="celebrate"
+                  data-src="assets/barnaby-celebrate.png"
+                  data-caption="Celebrating a Flawless Trail Ascent • Bear-Paw Pennant &amp; Summit Shield"
+                >
+                  👑 Victory Pose
+                </button>
+                <button
+                  type="button"
+                  class="barnaby-pose-btn"
+                  data-pose="blunder"
+                  data-src="assets/barnaby-blunder.png"
+                  data-caption="Trail Blunder Reaction • Protected by Your Expedition Shield"
+                >
+                  🐾 Blunder Pose
+                </button>
+              </div>
+              <div class="barnaby-sprite-wrap">
+                <img
+                  id="barnabyHeroImg"
+                  src="assets/barnaby-celebrate.png"
+                  alt="3D render of Ranger Captain Barnaby wearing his golden crown, pine-crest sweater, red-laced hiking boots, bear-paw flag, and golden mountain shield"
+                  class="barnaby-sprite"
+                  width="352"
+                  height="550"
+                />
+              </div>
+              <div class="barnaby-caption">
+                <strong>Ranger Captain Barnaby</strong>
+                <span id="barnabyHeroCaption">Celebrating a Flawless Trail Ascent • Bear-Paw Pennant &amp; Summit Shield</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 10 3D Woodland Ranger Passport Roster & Spoiler-Free Early Tier Emblems Preview -->
+        <!-- Spoiler-Free Early Tier Emblems Preview -->
         <div class="rangers-and-emblems-showcase">
-          <div class="showcase-panel">
-            <h3>Meet the 10 Woodland Rangers</h3>
-            <p>Select any Ranger on your official Wilderness Ranger Permit, earn 8 Honor Badges (including the First Ascent Founder crest), and invite friends with your Trail Buddy Pass.</p>
-            <div class="rangers-roster-grid">
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_0_barnaby.webp" alt="Barnaby the Ranger Bear 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Barnaby</strong>
-                <span>Ranger Bear</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_1_pip.webp" alt="Pip the Trail Chipmunk 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Pip</strong>
-                <span>Trail Chipmunk</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_2_gideon.webp" alt="Gideon the Mountain Goat 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Gideon</strong>
-                <span>Mountain Goat</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_3_rowan.webp" alt="Rowan the Red Fox 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Rowan</strong>
-                <span>Red Fox</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_4_milo.webp" alt="Milo the Alpine Marmot 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Milo</strong>
-                <span>Alpine Marmot</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_5_sora.webp" alt="Sora the Peregrine Falcon 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Sora</strong>
-                <span>Peregrine Falcon</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_6_jasper.webp" alt="Jasper the Timber Wolf 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Jasper</strong>
-                <span>Timber Wolf</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_7_bramble.webp" alt="Bramble the Pine Porcupine 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Bramble</strong>
-                <span>Pine Porcupine</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_8_luna.webp" alt="Luna the Snowy Owl 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Luna</strong>
-                <span>Snowy Owl</span>
-              </div>
-              <div class="ranger-avatar-card">
-                <div class="ranger-avatar-circle"><img src="assets/ranger_9_otto.webp" alt="Otto the River Otter 3D Portrait" loading="lazy" width="120" height="120" /></div>
-                <strong>Otto</strong>
-                <span>River Otter</span>
-              </div>
-            </div>
-          </div>
-
           <div class="showcase-panel">
             <h3>3D Elevation Tier Emblems (Spoiler-Free Peek)</h3>
             <p>Each of the 12 Elevation Tiers awards a custom 3D heraldic shield emblem. Only the opening Tier I shield is revealed here—all higher-altitude emblems remain locked until you conquer them in-game!</p>
@@ -3010,7 +3213,7 @@
         <span class="section-tag">115 Authentic Summits &amp; Geological Wonders</span>
         <h2 class="section-title">Start in the Foothills. Unlock 115 Secret Peaks.</h2>
         <p class="section-subtitle">
-          Every solved trail rewards Elevation Feet (+FT) and Puzzle Pieces for your Summit Bag. Here is a peek at the <strong>first 5 Foothill Crest badges</strong> you earn in your opening trails—while the highest world summits remain locked in the expedition vault until you climb there yourself! Click any card to flip it in 3D.
+          Every solved trail rewards Elevation Feet (+FT) and Puzzle Pieces for your Summit Bag. Here is a peek at the <strong>first 5 Foothill Crests</strong> you earn in your opening trails—while the highest world summits remain locked in the expedition vault until you climb there yourself! Click any card to flip it in 3D.
         </p>
       </div>
 
@@ -3033,20 +3236,20 @@
           <div class="explainer-badge-num">3</div>
           <div>
             <h4>Uncover 110+ Classified Summits</h4>
-            <p>Flip every unlocked badge 180° for indigenous lore and geology—and ascend all 12 tiers to reveal which legendary peaks await at 29,032 FT!</p>
+            <p>Flip every unlocked crest 180° for indigenous lore and geology—and ascend all 12 tiers to reveal which legendary peaks await at 29,032 FT!</p>
           </div>
         </div>
       </div>
 
       <div class="landmarks-grid">
         <!-- Card 1: Giant's Causeway (40 FT - Trail 2) -->
-        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Giant's Causeway landmark badge card">
+        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Giant's Causeway landmark crest card">
           <div class="landmark-flip-inner">
             <div class="landmark-face landmark-front">
-              <img src="assets/landmarks/giants_causeway.webp" alt="Giant's Causeway 3D Landmark Badge Artwork" loading="lazy" width="512" height="512" />
+              <img src="assets/landmarks/giants_causeway.webp" alt="Giant's Causeway 3D Landmark Crest Artwork" loading="lazy" width="512" height="512" />
               <div class="landmark-front-overlay">
                 <div class="landmark-top-bar">
-                  <span class="landmark-tier-pill">Badge #01 • 40 FT</span>
+                  <span class="landmark-tier-pill">Crest #01 • 40 FT</span>
                   <span class="landmark-flip-badge">Click to Flip ↻</span>
                 </div>
                 <div class="landmark-front-bottom">
@@ -3088,13 +3291,13 @@
         </div>
 
         <!-- Card 2: Staffa & Fingal's Cave (138 FT) -->
-        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Staffa and Fingal's Cave landmark badge card">
+        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Staffa and Fingal's Cave landmark crest card">
           <div class="landmark-flip-inner">
             <div class="landmark-face landmark-front">
-              <img src="assets/landmarks/staffa_cave.webp" alt="Staffa and Fingal's Cave 3D Landmark Badge Artwork" loading="lazy" width="512" height="512" />
+              <img src="assets/landmarks/staffa_cave.webp" alt="Staffa and Fingal's Cave 3D Landmark Crest Artwork" loading="lazy" width="512" height="512" />
               <div class="landmark-front-overlay">
                 <div class="landmark-top-bar">
-                  <span class="landmark-tier-pill">Badge #02 • 138 FT</span>
+                  <span class="landmark-tier-pill">Crest #02 • 138 FT</span>
                   <span class="landmark-flip-badge">Click to Flip ↻</span>
                 </div>
                 <div class="landmark-front-bottom">
@@ -3136,13 +3339,13 @@
         </div>
 
         <!-- Card 3: Haystack Rock (235 FT) -->
-        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Haystack Rock landmark badge card">
+        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Haystack Rock landmark crest card">
           <div class="landmark-flip-inner">
             <div class="landmark-face landmark-front">
-              <img src="assets/landmarks/haystack_rock.webp" alt="Haystack Rock Oregon 3D Landmark Badge Artwork" loading="lazy" width="512" height="512" />
+              <img src="assets/landmarks/haystack_rock.webp" alt="Haystack Rock Oregon 3D Landmark Crest Artwork" loading="lazy" width="512" height="512" />
               <div class="landmark-front-overlay">
                 <div class="landmark-top-bar">
-                  <span class="landmark-tier-pill">Badge #03 • 235 FT</span>
+                  <span class="landmark-tier-pill">Crest #03 • 235 FT</span>
                   <span class="landmark-flip-badge">Click to Flip ↻</span>
                 </div>
                 <div class="landmark-front-bottom">
@@ -3184,13 +3387,13 @@
         </div>
 
         <!-- Card 4: White Cliffs of Dover (350 FT) -->
-        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip White Cliffs of Dover landmark badge card">
+        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip White Cliffs of Dover landmark crest card">
           <div class="landmark-flip-inner">
             <div class="landmark-face landmark-front">
-              <img src="assets/landmarks/white_cliffs_of_dover.webp" alt="White Cliffs of Dover 3D Landmark Badge Artwork" loading="lazy" width="512" height="512" />
+              <img src="assets/landmarks/white_cliffs_of_dover.webp" alt="White Cliffs of Dover 3D Landmark Crest Artwork" loading="lazy" width="512" height="512" />
               <div class="landmark-front-overlay">
                 <div class="landmark-top-bar">
-                  <span class="landmark-tier-pill">Badge #04 • 350 FT</span>
+                  <span class="landmark-tier-pill">Crest #04 • 350 FT</span>
                   <span class="landmark-flip-badge">Click to Flip ↻</span>
                 </div>
                 <div class="landmark-front-bottom">
@@ -3232,13 +3435,13 @@
         </div>
 
         <!-- Card 5: Cliffs of Moher (702 FT) -->
-        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Cliffs of Moher landmark badge card">
+        <div class="landmark-flip-card" tabindex="0" role="button" aria-label="Flip Cliffs of Moher landmark crest card">
           <div class="landmark-flip-inner">
             <div class="landmark-face landmark-front">
-              <img src="assets/landmarks/cliffs_of_moher.webp" alt="Cliffs of Moher 3D Landmark Badge Artwork" loading="lazy" width="512" height="512" />
+              <img src="assets/landmarks/cliffs_of_moher.webp" alt="Cliffs of Moher 3D Landmark Crest Artwork" loading="lazy" width="512" height="512" />
               <div class="landmark-front-overlay">
                 <div class="landmark-top-bar">
-                  <span class="landmark-tier-pill">Tier I • 702 FT</span>
+                  <span class="landmark-tier-pill">Crest #05 • 702 FT</span>
                   <span class="landmark-flip-badge">Click to Flip ↻</span>
                 </div>
                 <div class="landmark-front-bottom">
@@ -3293,7 +3496,7 @@
                   <h4>110 Secret Summits Await</h4>
                   <div class="landmark-native-name">No Spoilers • Unlock In-Game From 1,000 FT → 29,032 FT</div>
                   <p class="landmark-Front-summary">
-                    From sacred volcanic cones and sheer granite monoliths to the 29,032 FT Crown of the World—climb the trails to reveal every mystery badge yourself!
+                    From sacred volcanic cones and sheer granite monoliths to the 29,032 FT Crown of the World—climb the trails to reveal every mystery crest yourself!
                   </p>
                   <div class="landmark-meta-row">
                     <span>115 Real-World Summit Crests</span>
@@ -3326,6 +3529,109 @@
                 <span>Click to Flip Back ↺</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Honor Badges & 90-Day Founding Ranger Launch Offer -->
+      <div class="honor-badges-showcase" id="honor-badges">
+        <div class="honor-badges-header">
+          <span class="section-tag">360° Milled Brass Medallions • 8 Permit Honors</span>
+          <h3>Earn Collectible 3D Honor Badges</h3>
+          <p>
+            Beyond the 115 geographic Summit Crests, your Wilderness Ranger Permit holds <strong>8 sculpted 3D Honor Badges</strong> you can spin and inspect in 360°—starting with these three founding expedition honors.
+          </p>
+        </div>
+
+        <div class="honor-badges-grid">
+          <article class="honor-badge-card featured">
+            <img
+              class="honor-badge-art"
+              src="assets/honor_badges/honor_first_ascent_founder.webp?v=20261114b"
+              alt="First Ascent Founder 3D Milled Brass Honor Badge"
+              loading="lazy"
+              width="264"
+              height="264"
+            />
+            <span class="honor-badge-pill">90-Day Launch Exclusive</span>
+            <h4>First Ascent Founder</h4>
+            <p>
+              Permanently awarded to Early Rangers who download and begin their expedition during the 90-day launch window (by <strong>January 30, 2027</strong>).
+            </p>
+            <span class="honor-badge-reward">
+              <img src="assets/golden-pinecone.png" alt="" aria-hidden="true" width="16" height="16" />
+              +450 Golden Pinecones (+100 / +150 / +200)
+            </span>
+          </article>
+
+          <article class="honor-badge-card">
+            <img
+              class="honor-badge-art"
+              src="assets/honor_badges/honor_first_summit_emblem.webp?v=20261114b"
+              alt="First Summit Emblem 3D Honor Badge"
+              loading="lazy"
+              width="264"
+              height="264"
+            />
+            <span class="honor-badge-pill">Campaign Trail 3</span>
+            <h4>First Summit Emblem</h4>
+            <p>
+              Conquer your first solo mountain trail beyond Wilderness Training (Iona Sound Coastal Path) to forge this sky-blue summit medallion.
+            </p>
+            <span class="honor-badge-reward">
+              <img src="assets/golden-pinecone.png" alt="" aria-hidden="true" width="16" height="16" />
+              +100 Golden Pinecones
+            </span>
+          </article>
+
+          <article class="honor-badge-card">
+            <img
+              class="honor-badge-art"
+              src="assets/honor_badges/honor_trail_pioneer.webp?v=20261114b"
+              alt="Trail Pioneer 7-Day Streak 3D Honor Badge"
+              loading="lazy"
+              width="264"
+              height="264"
+            />
+            <span class="honor-badge-pill">7-Day Daily Peak Streak</span>
+            <h4>Trail Pioneer</h4>
+            <p>
+              Hold a resolute 7-day Daily Peak Expedition streak under the moonlit timberline to earn the wolf medallion—plus 5 more secret honors in-game.
+            </p>
+            <span class="honor-badge-reward">
+              <img src="assets/golden-pinecone.png" alt="" aria-hidden="true" width="16" height="16" />
+              +150 Golden Pinecones
+            </span>
+          </article>
+        </div>
+
+        <div class="founding-launch-banner">
+          <div class="founding-launch-copy">
+            <div class="founding-launch-eyebrow">⏳ Limited 90-Day Founding Ranger Charter • Ends Jan 30, 2027</div>
+            <h4>Download by January 30, 2027 for +450 Golden Pinecones &amp; Founder Badge</h4>
+            <p>
+              Install <strong>Summit Rangers</strong> within our 90-day launch window (Nov 1, 2026 – Jan 30, 2027) to permanently lock in your <strong>First Ascent Founder</strong> Honor Badge and claim <strong>450 Golden Trail Pinecones</strong> across your opening milestones (+100 after Welcome, +150 at Trail 15, +200 at Trail 40).
+            </p>
+          </div>
+          <div class="founding-launch-actions">
+            <a class="store-badge" href="https://apps.apple.com/app/summit-rangers/id6829332312" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <div class="store-badge-label">
+                <small>Download on the</small>
+                <span>Apple App Store</span>
+              </div>
+            </a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+              </svg>
+              <div class="store-badge-label">
+                <small>Get it on</small>
+                <span>Google Play</span>
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -3383,7 +3689,7 @@
         </div>
         <img
           src="assets/feature-graphic-1024x500.png"
-          alt="Summit Rangers: Tactical Trail Expedition Official Key Art Banner showing 10 Woodland Rangers, live 4x4 Tactical Trail Board, and Foothill Landmark Badges"
+          alt="Summit Rangers: Tactical Trail Expedition Official Key Art Banner showing 10 Woodland Rangers, live 4x4 Tactical Trail Board, and Foothill Landmark Crests"
           class="press-feature-banner"
           loading="lazy"
           width="2048"
