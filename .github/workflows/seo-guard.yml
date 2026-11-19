@@ -1,0 +1,92 @@
+name: SEO & Indexing Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  seo-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canonical tags, sitemap.xml, robots.txt, and internal links
+        run: |
+          python3 - <<'PY'
+          import os, re, xml.etree.ElementTree as ET
+
+          errors = []
+
+          # 1. Required root files
+          for required in ["CNAME", "robots.txt", "sitemap.xml", ".nojekyll"]:
+              if not os.path.isfile(required):
+                  errors.append(f"Missing required root file: {required}")
+
+          # 2. CNAME check
+          if os.path.isfile("CNAME"):
+              cname = open("CNAME").read().strip()
+              if cname != "paperwinggames.com":
+                  errors.append(f"Unexpected CNAME '{cname}' (expected 'paperwinggames.com')")
+
+          # 3. robots.txt check
+          if os.path.isfile("robots.txt"):
+              robots = open("robots.txt").read()
+              if "Sitemap: https://paperwinggames.com/sitemap.xml" not in robots:
+                  errors.append("robots.txt missing 'Sitemap: https://paperwinggames.com/sitemap.xml'")
+
+          # 4. sitemap.xml check
+          sitemap_urls = []
+          if os.path.isfile("sitemap.xml"):
+              tree = ET.parse("sitemap.xml")
+              ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              for loc in tree.findall(".//sm:loc", ns):
+                  url = (loc.text or "").strip()
+                  sitemap_urls.append(url)
+                  if not url.startswith("https://paperwinggames.com/"):
+                      errors.append(f"Non-canonical sitemap URL: {url}")
+                  if url.endswith("/index.html"):
+                      errors.append(f"Sitemap URL must use '/' instead of '/index.html': {url}")
+                  rel = url.removeprefix("https://paperwinggames.com/") or "index.html"
+                  if not os.path.isfile(rel):
+                      errors.append(f"Sitemap URL points to missing file: {rel}")
+
+          # 5. HTML canonical, robots, and internal link checks
+          expected_canonicals = {
+              "index.html": "https://paperwinggames.com/",
+              "privacy.html": "https://paperwinggames.com/privacy.html",
+              "terms.html": "https://paperwinggames.com/terms.html",
+              "summit-rangers/play.html": "https://paperwinggames.com/summit-rangers/play.html",
+          }
+
+          for path, expected_url in expected_canonicals.items():
+              if not os.path.isfile(path):
+                  errors.append(f"Missing HTML file: {path}")
+                  continue
+              html = open(path, encoding="utf-8").read()
+              m = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']', html, re.I)
+              if not m:
+                  errors.append(f"{path}: missing <link rel=\"canonical\">")
+              elif m.group(1) != expected_url:
+                  errors.append(f"{path}: canonical is '{m.group(1)}', expected '{expected_url}'")
+
+              if re.search(r'href=["\'](?:\./)?index\.html(?:[#?][^"\']*)?["\']', html, re.I):
+                  errors.append(f"{path}: contains internal href to 'index.html' (use '/' instead)")
+
+              if re.search(r'https?://www\.paperwinggames\.com|http://paperwinggames\.com', html, re.I):
+                  errors.append(f"{path}: contains non-canonical http:// or www.paperwinggames.com URL")
+
+          # 6. Embedded playable ad should stay noindex so ?v=... cache-busters never bloat Search Console
+          if os.path.isfile("summit-rangers/play.html"):
+              play_html = open("summit-rangers/play.html", encoding="utf-8").read()
+              if not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', play_html, re.I):
+                  errors.append("summit-rangers/play.html: missing <meta name=\"robots\" content=\"noindex, follow\">")
+
+          if errors:
+              print("SEO Guard failed:")
+              for e in errors:
+                  print(f"  - {e}")
+              raise SystemExit(1)
+
+          print(f"SEO Guard passed ({len(expected_canonicals)} HTML files, {len(sitemap_urls)} sitemap URLs).")
+          PY
