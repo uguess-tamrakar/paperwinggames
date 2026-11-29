@@ -56,6 +56,8 @@ jobs:
               "index.html": "https://paperwinggames.com/",
               "privacy.html": "https://paperwinggames.com/privacy.html",
               "terms.html": "https://paperwinggames.com/terms.html",
+              "go/index.html": "https://paperwinggames.com/go/",
+              "go.html": "https://paperwinggames.com/go/",
               "summit-rangers/play.html": "https://paperwinggames.com/summit-rangers/play.html",
           }
 
@@ -76,11 +78,31 @@ jobs:
               if re.search(r'https?://www\.paperwinggames\.com|http://paperwinggames\.com', html, re.I):
                   errors.append(f"{path}: contains non-canonical http:// or www.paperwinggames.com URL")
 
-          # 6. Embedded playable ad should stay noindex so ?v=... cache-busters never bloat Search Console
-          if os.path.isfile("summit-rangers/play.html"):
-              play_html = open("summit-rangers/play.html", encoding="utf-8").read()
-              if not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', play_html, re.I):
-                  errors.append("summit-rangers/play.html: missing <meta name=\"robots\" content=\"noindex, follow\">")
+          # 6. Embedded playable ad & smart router should stay noindex so ?v=/utm params never bloat Search Console
+          for noindex_file in ["summit-rangers/play.html", "go/index.html", "go.html"]:
+              if os.path.isfile(noindex_file):
+                  ni_html = open(noindex_file, encoding="utf-8").read()
+                  if not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', ni_html, re.I):
+                      errors.append(f"{noindex_file}: missing <meta name=\"robots\" content=\"noindex, follow\">")
+
+          # 7. Force-update version.json & Press Kit ZIP integrity guard
+          import json, zipfile
+          if not os.path.isfile("summit-rangers/version.json"):
+              errors.append("Missing summit-rangers/version.json")
+          else:
+              vj = json.load(open("summit-rangers/version.json", encoding="utf-8"))
+              if "id6829332312" not in vj.get("store_url_ios", ""):
+                  errors.append(f"summit-rangers/version.json: store_url_ios missing Apple App ID id6829332312: {vj.get('store_url_ios')}")
+              if "com.paperwinggames.summitrangers" not in vj.get("store_url_android", ""):
+                  errors.append(f"summit-rangers/version.json: store_url_android missing package ID: {vj.get('store_url_android')}")
+
+          if not os.path.isfile("assets/summit-rangers-press-kit.zip"):
+              errors.append("Missing assets/summit-rangers-press-kit.zip")
+          else:
+              with zipfile.ZipFile("assets/summit-rangers-press-kit.zip") as zf:
+                  bad_entry = zf.testzip()
+                  if bad_entry is not None:
+                      errors.append(f"Corrupt entry in assets/summit-rangers-press-kit.zip: {bad_entry}")
 
           if errors:
               print("SEO Guard failed:")

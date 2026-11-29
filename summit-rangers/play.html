@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="ad.size" content="width=320,height=480" />
 <meta name="robots" content="noindex, follow" />
+<meta name="apple-itunes-app" content="app-id=6829332312, app-argument=https://paperwinggames.com/summit-rangers/play.html" />
 <link rel="canonical" href="https://paperwinggames.com/summit-rangers/play.html" />
 <title>Summit Rangers — Trail 3 · Iona Sound Coastal Path</title>
 <style>
@@ -1366,6 +1367,128 @@
       }
     }
 
+    /* Desktop Dual-Store + Scan-to-Phone QR Console (shown automatically on Desktop Web) */
+    #desktop-store-qr-console {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      width: 494px;
+      z-index: 45;
+    }
+    body[data-platform-mode="desktop"] .endcard-content {
+      padding: 54px 22px 24px;
+    }
+    body[data-platform-mode="desktop"] .endcard-subtitle {
+      margin-bottom: 18px;
+    }
+    body[data-platform-mode="desktop"] .endcard-rangers-card {
+      margin-bottom: 18px;
+    }
+    body[data-platform-mode="desktop"] .endcard-pills-wrap {
+      margin-bottom: 18px;
+    }
+    body[data-platform-mode="desktop"] #btn-install-cta {
+      display: none;
+    }
+    body[data-platform-mode="desktop"] #desktop-store-qr-console {
+      display: flex;
+    }
+    .desktop-store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+    .desktop-store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 62px;
+      padding: 0 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+      border: 2.5px solid #FEF3C7;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.62),
+        0 0 18px rgba(251, 191, 36, 0.52),
+        inset 0 2px 4px rgba(255, 255, 255, 0.62);
+      color: #281506;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .desktop-store-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .desktop-store-btn:active {
+      transform: scale(0.98);
+    }
+    .desktop-store-btn-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.12;
+    }
+    .desktop-store-btn-copy small {
+      font-family: 'NationalPark', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #4A2508;
+    }
+    .desktop-store-btn-copy strong {
+      font-family: 'NationalPark', sans-serif;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #1F1004;
+    }
+    #desktop-qr-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(11, 33, 25, 0.94);
+      border: 1.6px solid rgba(253, 230, 138, 0.72);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+      cursor: pointer;
+    }
+    .desktop-qr-svg-box {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .desktop-qr-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 3px;
+    }
+    .desktop-qr-title {
+      font-family: 'NationalPark', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FEF3C7;
+      letter-spacing: 0.3px;
+    }
+    .desktop-qr-sub {
+      font-family: 'NationalPark', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #A7F3D0;
+      line-height: 1.28;
+    }
+
     .replay-pill {
       position: absolute;
       right: 16px;
@@ -1595,8 +1718,42 @@
       </div>
       <button type="button" id="btn-install-cta" aria-label="Play Summit Rangers Today">
         <span class="cta-main-text">PLAY SUMMIT RANGERS TODAY</span>
-        <span class="cta-sub-text">Free on App Store &amp; Google Play</span>
+        <span class="cta-sub-text" id="btn-install-cta-sub">100% Pure Logic · Offline Mountain Trails</span>
       </button>
+      <div id="desktop-store-qr-console" role="group" aria-label="Download Summit Rangers on iOS or Android">
+        <div class="desktop-store-row">
+          <button type="button" id="btn-desktop-ios" class="desktop-store-btn" aria-label="Download on the App Store">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/>
+            </svg>
+            <span class="desktop-store-btn-copy">
+              <small>Download on the</small>
+              <strong>App Store</strong>
+            </span>
+          </button>
+          <button type="button" id="btn-desktop-android" class="desktop-store-btn" aria-label="Get it on Google Play">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+            </svg>
+            <span class="desktop-store-btn-copy">
+              <small>Get it on</small>
+              <strong>Google Play</strong>
+            </span>
+          </button>
+        </div>
+        <div id="desktop-qr-card" role="button" tabindex="0" aria-label="Scan QR code with your phone camera to install Summit Rangers">
+          <div class="desktop-qr-svg-box">
+            <svg viewBox="0 0 33 33" width="62" height="62" shape-rendering="crispEdges" role="img" aria-label="QR Code for paperwinggames.com/go">
+              <rect width="33" height="33" fill="#FFFFFF" />
+              <path fill="#0B1D17" d="M2 2h7v1h-7zM14 2h4v1h-4zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h7v1h-7zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM17 6h2v1h-2zM20 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h2v1h-2zM19 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM19 10h1v1h-1zM24 10h5v1h-5zM9 11h2v1h-2zM13 11h1v1h-1zM15 11h3v1h-3zM19 11h4v1h-4zM24 11h3v1h-3zM30 11h1v1h-1zM7 12h2v1h-2zM11 12h2v1h-2zM15 12h3v1h-3zM19 12h1v1h-1zM22 12h2v1h-2zM25 12h2v1h-2zM5 13h3v1h-3zM10 13h2v1h-2zM13 13h3v1h-3zM22 13h6v1h-6zM29 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM16 14h4v1h-4zM21 14h1v1h-1zM27 14h2v1h-2zM2 15h1v1h-1zM5 15h2v1h-2zM10 15h3v1h-3zM18 15h5v1h-5zM24 15h3v1h-3zM30 15h1v1h-1zM2 16h3v1h-3zM7 16h3v1h-3zM11 16h4v1h-4zM17 16h2v1h-2zM22 16h1v1h-1zM26 16h3v1h-3zM3 17h3v1h-3zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h2v1h-2zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM17 18h4v1h-4zM25 18h1v1h-1zM27 18h2v1h-2zM2 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h4v1h-4zM18 19h9v1h-9zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h6v1h-6zM12 20h1v1h-1zM15 20h5v1h-5zM22 20h5v1h-5zM28 20h1v1h-1zM2 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM21 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h2v1h-2zM7 22h2v1h-2zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h2v1h-2zM22 22h5v1h-5zM28 22h3v1h-3zM10 23h2v1h-2zM13 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM14 24h1v1h-1zM17 24h3v1h-3zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h3v1h-3zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM16 25h1v1h-1zM21 25h2v1h-2zM26 25h1v1h-1zM29 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h5v1h-5zM28 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM16 27h1v1h-1zM18 27h5v1h-5zM27 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h2v1h-2zM13 28h1v1h-1zM16 28h4v1h-4zM21 28h1v1h-1zM23 28h7v1h-7zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM15 29h2v1h-2zM18 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM15 30h1v1h-1zM18 30h4v1h-4zM23 30h2v1h-2zM26 30h3v1h-3z" />
+            </svg>
+          </div>
+          <div class="desktop-qr-copy">
+            <span class="desktop-qr-title">Scan With Phone to Install Free</span>
+            <span class="desktop-qr-sub">Routes iPhone, iPad &amp; Android automatically · paperwinggames.com/go</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -1607,17 +1764,54 @@
   const PUZZLE = BUNDLE.puzzle;
   const SIZE = PUZZLE.size; // 6
   const CHARS = PUZZLE.characters;
-  const IOS_STORE_URL = "https://apps.apple.com/app/summit-rangers/id6829332312";
-  const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers";
-  const STORE_URL = /android/i.test(navigator.userAgent || "") ? ANDROID_STORE_URL : IOS_STORE_URL;
+  const IOS_BASE_URL = "https://apps.apple.com/app/summit-rangers/id6829332312";
+  const ANDROID_BASE_URL = "https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers";
+  const SMART_ROUTER_BASE_URL = "https://paperwinggames.com/go";
 
-  function openStoreCta() {
+  const _rawParams = new URLSearchParams(window.location.search || "");
+  const CAMPAIGN_TAG = String(_rawParams.get("c") || _rawParams.get("utm_campaign") || _rawParams.get("ct") || "web_playable")
+    .replace(/[^a-zA-Z0-9._-]/g, "")
+    .slice(0, 64) || "web_playable";
+  const IOS_STORE_URL = `${IOS_BASE_URL}?ct=${encodeURIComponent(CAMPAIGN_TAG)}&mt=8`;
+  const ANDROID_STORE_URL = `${ANDROID_BASE_URL}&referrer=${encodeURIComponent("utm_source=webplayable&utm_medium=play_html&utm_campaign=" + CAMPAIGN_TAG)}`;
+
+  const _ua = navigator.userAgent || "";
+  const IS_ANDROID = /android/i.test(_ua);
+  const IS_IOS = /iphone|ipad|ipod/i.test(_ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const FORCE_AD_NETWORK_MODE = window.__PW_AD_NETWORK_BUNDLE === true;
+  function hasAdNetworkSdk() {
+    return (
+      FORCE_AD_NETWORK_MODE ||
+      (typeof window.FbPlayableAd !== "undefined" && typeof window.FbPlayableAd.onCTAClick === "function") ||
+      (typeof window.ExitApi !== "undefined" && typeof window.ExitApi.exit === "function") ||
+      typeof window.openAppStore === "function" ||
+      (typeof window.dapi !== "undefined" && typeof window.dapi.openStoreUrl === "function") ||
+      typeof window.install === "function" ||
+      (typeof window.mraid !== "undefined" && typeof window.mraid.open === "function")
+    );
+  }
+  const IS_DESKTOP_WEB = !IS_ANDROID && !IS_IOS && !hasAdNetworkSdk();
+  document.body.dataset.platformMode = IS_DESKTOP_WEB ? "desktop" : (IS_ANDROID ? "android" : "ios");
+  if (!hasAdNetworkSdk() && !IS_DESKTOP_WEB) {
+    const _ctaSubEl = document.getElementById("btn-install-cta-sub");
+    if (_ctaSubEl) {
+      _ctaSubEl.textContent = IS_ANDROID ? "Get it free on Google Play" : "Download free on the App Store";
+    }
+  }
+
+  const STORE_URL = IS_ANDROID ? ANDROID_STORE_URL : IOS_STORE_URL;
+
+  function openStoreCta(explicitPlatform) {
     if (typeof window.FbPlayableAd !== "undefined" && typeof window.FbPlayableAd.onCTAClick === "function") {
       window.FbPlayableAd.onCTAClick();
       return;
     }
     if (typeof window.ExitApi !== "undefined" && typeof window.ExitApi.exit === "function") {
       window.ExitApi.exit();
+      return;
+    }
+    if (typeof window.openAppStore === "function") {
+      window.openAppStore();
       return;
     }
     if (typeof window.dapi !== "undefined" && typeof window.dapi.openStoreUrl === "function") {
@@ -1628,11 +1822,19 @@
       window.install();
       return;
     }
+    const targetUrl = explicitPlatform === "android"
+      ? ANDROID_STORE_URL
+      : (explicitPlatform === "ios"
+          ? IOS_STORE_URL
+          : (explicitPlatform === "smart" ? `${SMART_ROUTER_BASE_URL}?c=${encodeURIComponent(CAMPAIGN_TAG)}` : STORE_URL));
     if (typeof window.mraid !== "undefined" && typeof window.mraid.open === "function") {
-      window.mraid.open(STORE_URL);
+      window.mraid.open(targetUrl);
       return;
     }
-    window.open(STORE_URL, "_blank", "noopener,noreferrer");
+    if (FORCE_AD_NETWORK_MODE || !targetUrl) {
+      return;
+    }
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
   }
   window.openStoreCta = openStoreCta;
   window.gameReady && window.gameReady();
@@ -3952,8 +4154,29 @@
     e.stopPropagation();
     openStoreCta();
   });
+  document.getElementById("btn-desktop-ios").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openStoreCta("ios");
+  });
+  document.getElementById("btn-desktop-android").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openStoreCta("android");
+  });
+  document.getElementById("desktop-qr-card").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openStoreCta("smart");
+  });
+  document.getElementById("desktop-qr-card").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopPropagation();
+      openStoreCta("smart");
+    }
+  });
   document.getElementById("modal-endcard").addEventListener("click", () => {
-    openStoreCta();
+    if (!IS_DESKTOP_WEB) {
+      openStoreCta();
+    }
   });
 
   // Boot the real Trail 3 engine! (Wait for user interaction inside the mini-game before starting BGM)

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Summit Rangers: Tactical Trail Expedition — iOS, Android &amp; Instant Play</title>
+  <meta name="description" content="Outsmart the mountain trail with 100% pure tactical deduction! Download Summit Rangers free on the App Store &amp; Google Play, or play Trail 3 instantly in your browser." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="apple-itunes-app" content="app-id=6829332312, app-argument=https://paperwinggames.com/go" />
+  <link rel="canonical" href="https://paperwinggames.com/go/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://paperwinggames.com/go/" />
+  <meta property="og:title" content="Summit Rangers: Tactical Trail Expedition — Play Free Today" />
+  <meta property="og:description" content="100% pure-deduction National Park logic trails. Zero guesswork, 12 Alpine Tiers, 365 Daily Peaks &amp; 115 3D World Summit Crests." />
+  <meta property="og:image" content="https://paperwinggames.com/assets/feature-graphic-1024x500.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Summit Rangers: Tactical Trail Expedition — Play Free Today" />
+  <meta name="twitter:description" content="100% pure-deduction National Park logic trails. Free on App Store &amp; Google Play — or play Trail 3 right in your browser!" />
+  <meta name="twitter:image" content="https://paperwinggames.com/assets/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var sanitize = function (val, fallback) {
+        var cleaned = String(val || "").replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 64);
+        return cleaned || fallback;
+      };
+      var campaign = sanitize(params.get("c") || params.get("utm_campaign") || params.get("ct"), "direct");
+      var source = sanitize(params.get("utm_source"), "smartlink");
+      var medium = sanitize(params.get("utm_medium"), "go");
+      var providerToken = sanitize(params.get("pt"), "");
+      var trail = sanitize(params.get("trail"), "");
+      var stayOnPage = params.get("stay") === "1" || params.get("noredirect") === "1";
+
+      var iosParams = [];
+      if (providerToken) iosParams.push("pt=" + encodeURIComponent(providerToken));
+      iosParams.push("ct=" + encodeURIComponent(campaign));
+      iosParams.push("mt=8");
+      var iosUrl = "https://apps.apple.com/app/summit-rangers/id6829332312?" + iosParams.join("&");
+
+      var referrerPairs = [
+        "utm_source=" + source,
+        "utm_medium=" + medium,
+        "utm_campaign=" + campaign
+      ];
+      if (trail) referrerPairs.push("trail=" + trail);
+      var androidUrl =
+        "https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers&referrer=" +
+        encodeURIComponent(referrerPairs.join("&"));
+
+      var playQuery = new URLSearchParams();
+      playQuery.set("c", campaign);
+      if (source !== "smartlink") playQuery.set("utm_source", source);
+      if (trail) playQuery.set("trail", trail);
+      var desktopPlayUrl = "/summit-rangers/play.html?" + playQuery.toString();
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /android/i.test(ua);
+      var isIos =
+        /iphone|ipad|ipod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isBot = /bot|crawl|spider|slurp|facebookexternalhit|linkedinbot|twitterbot|discordbot|slackbot|whatsapp|telegrambot|preview/i.test(ua);
+
+      window.__SUMMIT_SMART_ROUTES = {
+        campaign: campaign,
+        iosUrl: iosUrl,
+        androidUrl: androidUrl,
+        desktopPlayUrl: desktopPlayUrl,
+        detectedPlatform: isAndroid ? "android" : (isIos ? "ios" : "desktop")
+      };
+
+      if (!stayOnPage && !isBot) {
+        if (isAndroid) {
+          window.location.replace(androidUrl);
+        } else if (isIos) {
+          window.location.replace(iosUrl);
+        } else {
+          window.location.replace(desktopPlayUrl);
+        }
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(52, 211, 153, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #07130f 0%, #0b1d17 55%, #070d14 100%);
+      color: #f8fafc;
+    }
+    .router-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(13, 33, 25, 0.92);
+      border: 1.5px solid rgba(253, 230, 138, 0.42);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      border: 2.5px solid #fde68a;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fef3c7;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #6ee7b7;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      border: 2px solid #fef3c7;
+      color: #1f1206;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.14s ease;
+    }
+    .store-btn:hover {
+      transform: translateY(-1px);
+    }
+    .store-btn small {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      opacity: 0.86;
+      text-align: left;
+      line-height: 1.1;
+    }
+    .store-btn span {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 900;
+      text-align: left;
+      line-height: 1.15;
+    }
+    .web-play-btn {
+      display: block;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid rgba(110, 231, 183, 0.5);
+      color: #d1fae5;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(7, 17, 13, 0.72);
+      border: 1px solid rgba(253, 230, 138, 0.26);
+      border-radius: 16px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .qr-svg-wrap {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-copy strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+    .qr-copy span {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    @media (max-width: 400px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="router-card">
+    <img class="app-icon" src="/assets/summit-rangers-icon.png" width="88" height="88" alt="Summit Rangers Icon" />
+    <h1>SUMMIT RANGERS</h1>
+    <div class="subtitle">TACTICAL TRAIL EXPEDITION</div>
+    <p class="lead">100% pure-deduction mountain logic trails. Zero guesswork, 12 Alpine Tiers &amp; 115 real-world 3D Summit Crests.</p>
+
+    <div class="store-grid">
+      <a id="link-ios" class="store-btn" href="https://apps.apple.com/app/summit-rangers/id6829332312?ct=direct&amp;mt=8" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/>
+        </svg>
+        <div>
+          <small>Download on</small>
+          <span>App Store</span>
+        </div>
+      </a>
+      <a id="link-android" class="store-btn" href="https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+        </svg>
+        <div>
+          <small>Get it on</small>
+          <span>Google Play</span>
+        </div>
+      </a>
+    </div>
+
+    <a id="link-web-play" class="web-play-btn" href="/summit-rangers/play.html?c=direct">
+      ▶ Play Trail 3 Instantly in Browser
+    </a>
+
+    <div class="qr-box">
+      <div class="qr-svg-wrap" aria-label="QR Code for paperwinggames.com/go">
+        <svg viewBox="0 0 33 33" width="62" height="62" shape-rendering="crispEdges" role="img" aria-label="Scan to download Summit Rangers">
+          <rect width="33" height="33" fill="#ffffff" />
+          <path fill="#0b1d17" d="M2 2h7v1h-7zM11 2h2v1h-2zM14 2h1v1h-1zM17 2h5v1h-5zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h4v1h-4zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h8v1h-8zM20 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM15 7h6v1h-6zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h2v1h-2zM15 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM13 10h2v1h-2zM16 10h2v1h-2zM19 10h1v1h-1zM24 10h5v1h-5zM2 11h3v1h-3zM6 11h1v1h-1zM9 11h2v1h-2zM13 11h1v1h-1zM17 11h6v1h-6zM24 11h3v1h-3zM30 11h1v1h-1zM2 12h4v1h-4zM8 12h2v1h-2zM11 12h1v1h-1zM13 12h2v1h-2zM19 12h1v1h-1zM22 12h2v1h-2zM25 12h2v1h-2zM3 13h3v1h-3zM9 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM22 13h6v1h-6zM29 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM14 14h1v1h-1zM18 14h2v1h-2zM21 14h1v1h-1zM27 14h2v1h-2zM3 15h1v1h-1zM6 15h2v1h-2zM9 15h2v1h-2zM13 15h5v1h-5zM19 15h4v1h-4zM24 15h3v1h-3zM30 15h1v1h-1zM2 16h1v1h-1zM7 16h2v1h-2zM10 16h2v1h-2zM14 16h5v1h-5zM22 16h1v1h-1zM26 16h3v1h-3zM3 17h2v1h-2zM6 17h2v1h-2zM10 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM3 18h1v1h-1zM8 18h3v1h-3zM13 18h1v1h-1zM16 18h2v1h-2zM19 18h2v1h-2zM25 18h1v1h-1zM27 18h2v1h-2zM2 19h2v1h-2zM5 19h2v1h-2zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h10v1h-10zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM8 20h2v1h-2zM12 20h1v1h-1zM14 20h1v1h-1zM19 20h1v1h-1zM22 20h5v1h-5zM28 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM9 21h5v1h-5zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h2v1h-2zM26 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM13 22h1v1h-1zM18 22h2v1h-2zM22 22h5v1h-5zM28 22h3v1h-3zM10 23h1v1h-1zM12 23h6v1h-6zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM11 24h2v1h-2zM14 24h6v1h-6zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h3v1h-3zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM21 25h2v1h-2zM26 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM16 26h2v1h-2zM19 26h1v1h-1zM22 26h5v1h-5zM28 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h6v1h-6zM27 27h2v1h-2zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h7v1h-7zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h2v1h-2zM15 29h2v1h-2zM18 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h3v1h-3zM14 30h1v1h-1zM16 30h1v1h-1zM20 30h2v1h-2zM23 30h2v1h-2zM26 30h3v1h-3z" />
+        </svg>
+      </div>
+      <div class="qr-copy">
+        <strong>On Desktop? Scan With Phone</strong>
+        <span>Auto-routes iPhone, iPad &amp; Android straight to your store · paperwinggames.com/go</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var r = window.__SUMMIT_SMART_ROUTES;
+      if (!r) return;
+      var iosEl = document.getElementById("link-ios");
+      var andEl = document.getElementById("link-android");
+      var webEl = document.getElementById("link-web-play");
+      if (iosEl) iosEl.href = r.iosUrl;
+      if (andEl) andEl.href = r.androidUrl;
+      if (webEl) webEl.href = r.desktopPlayUrl;
+    })();
+  </script>
+</body>
+</html>
