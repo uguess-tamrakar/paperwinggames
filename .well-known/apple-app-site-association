@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "WHQJ2W8KMB.com.paperwinggames.summitrangers"
+        ],
+        "components": [
+          {
+            "/": "/go",
+            "comment": "Match Summit Rangers universal smart links"
+          },
+          {
+            "/": "/go/*",
+            "comment": "Match subpaths under /go"
+          },
+          {
+            "/": "/summit-rangers/*",
+            "exclude": true,
+            "comment": "Keep browser Trail 3 demo in Safari"
+          }
+        ]
+      }
+    ]
+  }
+}

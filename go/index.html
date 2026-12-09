@@ -30,7 +30,17 @@
       var medium = sanitize(params.get("utm_medium"), "go");
       var providerToken = sanitize(params.get("pt"), "");
       var trail = sanitize(params.get("trail"), "");
+      var buddyRef = sanitize(params.get("ref"), "");
+      var dailyDate = sanitize(params.get("date"), "");
       var stayOnPage = params.get("stay") === "1" || params.get("noredirect") === "1";
+
+      var smartBanner = document.querySelector('meta[name="apple-itunes-app"]');
+      if (smartBanner && window.location.search) {
+        smartBanner.setAttribute(
+          "content",
+          "app-id=6829332312, app-argument=" + window.location.origin + "/go" + window.location.search
+        );
+      }
 
       var iosParams = [];
       if (providerToken) iosParams.push("pt=" + encodeURIComponent(providerToken));
@@ -44,6 +54,8 @@
         "utm_campaign=" + campaign
       ];
       if (trail) referrerPairs.push("trail=" + trail);
+      if (buddyRef) referrerPairs.push("ref=" + buddyRef);
+      if (dailyDate) referrerPairs.push("date=" + dailyDate);
       var androidUrl =
         "https://play.google.com/store/apps/details?id=com.paperwinggames.summitrangers&referrer=" +
         encodeURIComponent(referrerPairs.join("&"));
@@ -52,6 +64,8 @@
       playQuery.set("c", campaign);
       if (source !== "smartlink") playQuery.set("utm_source", source);
       if (trail) playQuery.set("trail", trail);
+      if (buddyRef) playQuery.set("ref", buddyRef);
+      if (dailyDate) playQuery.set("date", dailyDate);
       var desktopPlayUrl = "/summit-rangers/play.html?" + playQuery.toString();
 
       var ua = navigator.userAgent || "";
@@ -63,6 +77,8 @@
 
       window.__SUMMIT_SMART_ROUTES = {
         campaign: campaign,
+        ref: buddyRef,
+        date: dailyDate,
         iosUrl: iosUrl,
         androidUrl: androidUrl,
         desktopPlayUrl: desktopPlayUrl,

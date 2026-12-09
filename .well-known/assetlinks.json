@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.paperwinggames.summitrangers",
+      "sha256_cert_fingerprints": [
+        "35:5F:4D:D7:F5:5B:F5:24:36:C5:C6:2B:A7:80:BA:A6:69:4F:72:C4:A4:86:20:A4:C3:B8:AD:85:14:B5:46:07"
+      ]
+    }
+  }
+]
